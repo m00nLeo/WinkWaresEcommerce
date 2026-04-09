@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import { SanityLive } from "@/sanity/lib/live";
 import { draftMode } from "next/headers";
 import { DisableDraftMode } from "@/components/DisableDraftMode";
-import { VisualEditing } from "next-sanity";
+import { VisualEditing } from "next-sanity/visual-editing";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {

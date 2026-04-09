@@ -7,7 +7,7 @@ async function BlackFridayBanner() {
   if (!sale?.isActive) return null;
 
   return (
-    <div className="bg-gradient-to-r from-red-700/90 to-black text-white p-6 mx-4 mt-4 rounded-lg shadow-lg">
+    <div className="bg-linear-to-r from-red-700/90 to-black text-white p-6 mx-4 mt-4 rounded-lg shadow-lg">
       <div className="container mx-auto flex items-center justify-between px-4">
         <div className="flex-1">
           {/* Title */}

@@ -1,6 +1,7 @@
 import { formatCurrency } from "@/lib/formatCurrency";
 import { imageUrl } from "@/lib/imageUrl";
 import { getMyOrders } from "@/sanity/lib/orders/getMyOrders";
+import { MY_ORDERS_QUERYResult } from "@/sanity.types";
 import { auth } from "@clerk/nextjs/server";
 import Image from "next/image";
 import { redirect } from "next/navigation";
@@ -28,7 +29,7 @@ const Orders = async () => {
         ) : (
           <div className="space-y-6 sm:space-y-8">
             {/* Order Component */}
-            {orders.map((order) => (
+            {orders.map((order: MY_ORDERS_QUERYResult[number]) => (
               <div
                 key={order.orderNumber}
                 className="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden"
@@ -98,7 +99,7 @@ const Orders = async () => {
                   </p>
 
                   <div className="space-y-3 sm:space-y-4">
-                    {order.products?.map((product) => (
+                    {order.products?.map((product: NonNullable<MY_ORDERS_QUERYResult[number]["products"]>[number]) => (
                       <div
                         key={product.product?._id}
                         className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 py-2 border-b last:border-b-0"
@@ -106,7 +107,7 @@ const Orders = async () => {
                         <div className="flex items-center gap-3 sm:gap-4">
                           {/* Order Product Image */}
                           {product.product?.image && (
-                            <div className="relative h-14 w-14 sm:h-16 sm:w-16 flex-shrink-0 rounded-md overflow-hidden">
+                            <div className="relative h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-md overflow-hidden">
                               <Image
                                 src={imageUrl(product.product?.image).url()}
                                 alt={

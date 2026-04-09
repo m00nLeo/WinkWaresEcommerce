@@ -2,7 +2,6 @@
 
 import {
   ClerkLoaded,
-  SignedIn,
   SignInButton,
   UserButton,
   useUser,
@@ -76,7 +75,7 @@ const Header = () => {
           {/* User/Admin area */}
           <ClerkLoaded>
             {/* Only show My Orders if you are Signed in */}
-            <SignedIn>
+            {user && (
               <Link
                 href="/orders"
                 className="flex-1 relative flex justify-center sm:justify-start sm:flex-none items-center space-x-2 bg-blue-500 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded"
@@ -84,7 +83,7 @@ const Header = () => {
                 <PackageIcon className="w-6 h-6" />
                 <span>My Orders</span>
               </Link>
-            </SignedIn>
+            )}
 
             {/* User Info or Login Button */}
             {user ? (

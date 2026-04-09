@@ -6,7 +6,7 @@ if (!process.env.STRIPE_SECRET_KEY) {
 }
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: "2024-11-20.acacia", // Using the latest API version
+  apiVersion: "2026-03-25.dahlia", // Using the latest API version
 });
 
 export default stripe;

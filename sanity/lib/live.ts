@@ -1,5 +1,5 @@
 import "server-only";
-import { defineLive } from "next-sanity";
+import { defineLive } from "next-sanity/live";
 import { client } from "@/sanity/lib/client";
 
 // Set the viewer token

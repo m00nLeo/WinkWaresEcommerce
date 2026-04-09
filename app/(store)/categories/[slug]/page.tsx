@@ -38,11 +38,12 @@ async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
               height={0}
               sizes="100vw"
               className="w-full h-full object-cover"
+              loading="eager"
             />
           )}
 
           {/* Overlay - Matches Image size */}
-          <div className="absolute inset-0 bg-gradient-to-r from-gray-700 to-gray-900/90 opacity-50"></div>
+          <div className="absolute inset-0 bg-linear-to-r from-gray-700 to-gray-900/90 opacity-50"></div>
 
           {/* Title */}
           {products.length > 0 ? (
